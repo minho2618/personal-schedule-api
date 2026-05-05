@@ -1,0 +1,29 @@
+# 개발 환경 설정
+spring:
+  config:
+    activate:
+      on-profile: dev
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/dev_db?serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+    username: root
+    password: dev_password
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+jwt:
+  # 개발 환경에서는 환경변수가 누락되어도 서버가 실행되도록 임시 기본값 부여
+  # (HS256 알고리즘 사용 시 최소 32바이트 이상 필요)
+  secret: ${JWT_SECRET:local-development-default-jwt-secret-key-must-be-long-enough}
+
+logging:
+  level:
+    org.hibernate.sql: debug
+    com.lmh: debug
